@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SlaeGUI/SlaeGUI.csproj" />
+  <Project Path="Slae\Slae.csproj" />
+</Solution>
