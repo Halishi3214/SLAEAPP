@@ -5,6 +5,7 @@ namespace Slae
 {
     public class SeidelMethod
     {
+        // Метод Зейделя
         public Result Solve(LinearSystem system, double eps, int maxSteps)
         {
             Result result = new Result();

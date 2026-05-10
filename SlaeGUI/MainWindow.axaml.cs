@@ -222,6 +222,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Основна логіка взаємодії користувача з програмою
     private void BtnSolve_Click(object? sender, RoutedEventArgs e) 
     {
         textStatus.Text = "";
@@ -306,6 +307,7 @@ public partial class MainWindow : Window
         }
 
         Result res = new Result();
+        // Обчислюємо систему вибраним методом
         if (method == "Метод Якобі")
         {
             JacobiMethod jacobi = new JacobiMethod();

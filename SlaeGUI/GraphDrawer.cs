@@ -44,13 +44,17 @@ namespace SlaeGUI
             _canvas.Children.Add(axisY);
         }
 
+        // Малювання геометричної інтерпретації для систем 2x2
         public void DrawSystem(LinearSystem sys)
         {
             if (sys.N != 2) return;
 
+            // Очищаємо полотно і малюємо осі координат
             Clear();
             DrawAxes();
 
+            // Для кожного рівняння виду ax + by = c знаходимо дві точки на межах графіка
+            // Рівняння прямої: y = (c - ax) / b
             double a1 = sys.Matrix[0, 0], b1 = sys.Matrix[0, 1], c1 = sys.Vector[0];
             double a2 = sys.Matrix[1, 0], b2 = sys.Matrix[1, 1], c2 = sys.Vector[1];
 

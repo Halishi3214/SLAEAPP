@@ -5,6 +5,7 @@ namespace Slae
 {
     public class JacobiMethod
     {
+        // Реалізація  методу Якобі
         public Result Solve(LinearSystem system, double eps, int maxSteps)
         {
             Result result = new Result();
@@ -24,6 +25,7 @@ namespace Slae
             
             while (step < maxSteps && !converged)
             {
+                // Для Якобі важливо зберігати значення з попереднього кроку окремо
                 for (int i = 0; i < n; i++) xOld[i] = x[i];
 
                 for (int i = 0; i < n; i++)
@@ -36,9 +38,10 @@ namespace Slae
                             sum += a[i, j] * xOld[j];
                         }
                     }
-                    x[i] = (b[i] - sum) / a[i, i];
+                    x[i] = (b[i] - sum) / a[i, i]; // Розрахунок нового ікса
                 }
                 
+                // Перевіряємо різницю між поточним і минулим кроком
                 double maxDiff = 0;
                 for (int i = 0; i < n; i++)
                 {
@@ -50,7 +53,7 @@ namespace Slae
 
                 if (maxDiff < eps)
                 {
-                    converged = true;
+                    converged = true; // Якщо похибка менша за задану виходимо
                 }
             }
 

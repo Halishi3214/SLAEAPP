@@ -5,6 +5,7 @@ namespace Slae
 {
     public class GradientMethod
     {
+        // Метод найшвидшого градієнтного спуску
         public Result Solve(LinearSystem system, double eps, int maxSteps)
         {
             Result result = new Result();
@@ -35,6 +36,7 @@ namespace Slae
             
             while (step < maxSteps && !converged)
             {
+                // Розрахунок норми нев'язки
                 double rNorm = 0;
                 for (int i = 0; i < n; i++) 
                 {
@@ -48,6 +50,7 @@ namespace Slae
                     break; 
                 }
                 
+                // Обчислення допоміжного вектора v = A * r
                 for (int i = 0; i < n; i++)
                 {
                     v[i] = 0;
@@ -57,6 +60,7 @@ namespace Slae
                     }
                 }
                 
+                // Рахуємо крок спуску через скалярні добутки
                 double rr = 0;
                 double vr = 0;
                 for (int i = 0; i < n; i++)
@@ -69,6 +73,7 @@ namespace Slae
 
                 double tau = rr / vr;
                 
+                // Робимо крок у бік мінімізації похибки
                 for (int i = 0; i < n; i++)
                 {
                     x[i] = x[i] - tau * r[i];

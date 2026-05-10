@@ -4,6 +4,7 @@ namespace Slae
 {
     public class SolutionChecker
     {
+        // Перевірка знайденого розв'язку шляхом підстановки коренів у вихідну систему
         public double[] CalculateErrors(LinearSystem system, Result result)
         {
             int n = system.N;

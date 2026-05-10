@@ -2,11 +2,12 @@
 
 namespace Slae
 {
+    // Клас, що описує нашу математичну систему (матриця A і вектор b)
     public class LinearSystem
     {
-        public int N { get; private set; } 
-        public double[,] Matrix { get; private set; } 
-        public double[] Vector { get; private set; } 
+        public int N { get; private set; } // Розмірність системи
+        public double[,] Matrix { get; private set; } // Матриця коефіцієнтів
+        public double[] Vector { get; private set; } // Вектор вільних членів
         
         public LinearSystem(int size)
         {
@@ -15,6 +16,7 @@ namespace Slae
             Vector = new double[N];
         }
         
+        // Методи для зручного заповнення даних
         public void SetMatrix(int row, int col, double val)
         {
             Matrix[row, col] = val;
